@@ -10,7 +10,7 @@ class InferRequest(BaseModel):
     language: str = "English"
     n: int = 3
 
-@app.post("/reset")
+@app.api_route("/reset", methods=["GET", "POST"])
 def reset():
     inference.reset()
     return {"status": "success"}
